@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BayarKita - Aplikasi web simulasi pembayaran tagihan rutin, biaya kuliah SPP, dan pengisian pulsa/paket data Indonesia.">
+  <title>BayarKita — Simulasi Pembayaran Tagihan &amp; Pulsa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="sidebar-head">
+        <a class="brand" href="#home" aria-label="BayarKita Beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.9"/>
+              <path d="M2.5 10h19" stroke="currentColor" stroke-width="1.9"/>
+              <rect x="14.5" y="13" width="4" height="2.6" rx="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-lockup">
+            <span class="brand-text">Bayar<strong>Kita</strong></span>
+            <span class="brand-sub">Simulasi Pembayaran</span>
+          </span>
+        </a>
+        <button type="button" class="icon-btn sidebar-close" id="closeSidebarBtn" aria-label="Tutup menu navigasi"></button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menu aplikasi">
+        <div class="nav-group-label">Menu Utama</div>
+        <div class="nav-list" id="snavMain"></div>
+
+        <div class="nav-group-label" style="margin-top: 18px;">Akun &amp; Panduan</div>
+        <div class="nav-list" id="snavUtil"></div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button type="button" class="theme-switch" id="themeBtn" aria-label="Ganti mode tampilan"></button>
+        <a class="sidebar-profile" href="#profile" data-v="profile" id="sidebarProfile" aria-label="Buka Profil Pengguna"></a>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="mobile-header">
+        <button type="button" class="icon-btn" id="openSidebarBtn" aria-label="Buka menu sidebar" aria-controls="sidebar" aria-expanded="false"></button>
+        <a class="brand brand-compact" href="#home" aria-label="BayarKita Beranda">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2"/>
+              <path d="M2.5 10h19" stroke="currentColor" stroke-width="2"/>
+              <rect x="14.5" y="13" width="4" height="2.6" rx="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">Bayar<strong>Kita</strong></span>
+        </a>
+        <div class="mobile-header-actions">
+          <button type="button" class="icon-btn" id="mobileThemeBtn" aria-label="Ganti mode terang atau gelap"></button>
+          <a class="profile-dot-btn" href="#profile" data-v="profile" id="mobileProfileBtn" aria-label="Profil Pengguna"></a>
+        </div>
+      </header>
+
+      <main class="workspace-main" id="main" tabindex="-1">
+        <section id="home" class="view" aria-label="Beranda"></section>
+        <section id="bills" class="view" aria-label="Bayar Tagihan" hidden></section>
+        <section id="spp" class="view" aria-label="Biaya Kuliah dan SPP" hidden></section>
+        <section id="topup" class="view" aria-label="Isi Pulsa dan Paket Data" hidden></section>
+        <section id="history" class="view" aria-label="Riwayat Transaksi" hidden></section>
+        <section id="profile" class="view" aria-label="Profil Pengguna" hidden></section>
+        <section id="help" class="view" aria-label="Bantuan dan Panduan" hidden></section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div>
+            <strong>BayarKita</strong> &copy; 2026 &mdash; Simulasi Pembayaran Client-Side (tanpa uang sungguhan)
+          </div>
+          <div>
+            Nadya Azzahra &middot; NIM 231011401115 &middot; <a href="#help">Panduan &amp; Data Uji</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <nav class="bnav" aria-label="Navigasi bawah mobile" id="bnav"></nav>
+
+  <div id="modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modalBody" role="document"></div>
+  </div>
+
+  <div id="toasts" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
