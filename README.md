@@ -97,6 +97,11 @@ flowchart LR
 1. Letakkan folder proyek di direktori server lokal (mis. `C:\xampp\htdocs\bayarkita`).
 2. Akses melalui browser di `http://localhost/bayarkita/`.
 
+### Opsi 3 — Deploy Online via GitHub Pages
+1. Buka tab **Settings → Pages** pada repositori ini di GitHub.
+2. Pada **Build and deployment**, pilih **Source: Deploy from a branch**, lalu pilih branch **`main`** dan folder **`/ (root)`**.
+3. Klik **Save**; tautan demo live akan aktif otomatis di `https://nadyaazzahra280625.github.io/apk-bayar-kita---nadya-azzahra/`.
+
 > **Tip:** Pastikan perangkat terhubung ke internet agar Google Fonts (`Plus Jakarta Sans`) serta CDN `qrcode.js`, `jsPDF`, dan `Chart.js` dapat dimuat secara penuh.
 
 ---
